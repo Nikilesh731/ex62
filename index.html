@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GST Calculator</title>
+  <style>
+    body { background: #e6fcff; font-family: Arial, sans-serif; }
+    .container { width: 340px; margin: 40px auto; background: #ccf6ff; padding: 30px 35px; border-radius: 15px; box-shadow: 0 2px 9px #bbb; }
+    h2 { color: #2582f1; text-align: center; }
+    input, select { width: 100%; padding: 8px; margin: 10px 0 17px; font-size: 1.1em; border-radius: 6px; border: 1px solid #b7eaff; }
+    .result { margin: 8px 0; font-size: 1.17em; }
+    .btn { display: block; margin: 18px auto 0; padding: 8px 28px; font-size: 1.09em; border-radius: 7px; border: none; background: #2582f1; color: #fff; cursor: pointer; }
+    .btn:hover { background: #1558b0; }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <h2>GST Calculator</h2>
+  <label>Amount:</label>
+  <input type="number" id="amt" value="20000" min="0">
+  <label>GST (%):</label>
+  <select id="gst">
+    <option value="3">3%</option>
+    <option value="5">5%</option>
+    <option value="12">12%</option>
+  </select>
+  <div class="result"><span>Actual Amount:</span> <span id="actual">20000.00</span></div>
+  <div class="result"><span>GST:</span> <span id="gstamt">600.00</span></div>
+  <div class="result"><span>Total:</span> <span id="total">20600.00</span></div>
+  <button class="btn" id="reset">Reset</button>
+</div>
+
+<script>
+function calculate() {
+  var amount = parseFloat($('#amt').val()) || 0;
+  var gst = parseFloat($('#gst').val()) || 0;
+  var gstamt = (amount * gst / 100).toFixed(2);
+  var total = (amount + parseFloat(gstamt)).toFixed(2);
+  $('#actual').text(amount.toFixed(2));
+  $('#gstamt').text(gstamt);
+  $('#total').text(total);
+}
+$('#amt, #gst').on('input change', calculate);
+$('#reset').click(function() {
+  $('#amt').val(20000);
+  $('#gst').val(3);
+  calculate();
+});
+$(document).ready(calculate);
+</script>
+</body>
+</html>
